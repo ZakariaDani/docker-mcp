@@ -1,0 +1,22 @@
+{
+  "name": "docker-mcp",
+  "version": "1.0.0",
+  "description": "docker mcp for managing containers and images, and building images from microservices and frontend apps",
+  "license": "ISC",
+  "author": "Zakaria Dani",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx --env-file=.env src/index.ts",
+    "inspect": "npx @modelcontextprotocol/inspector npx tsx --env-file=.env src/index.ts",
+    "test": "tsx --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "tsx": "^4.23.0",
+    "typescript": "^7.0.2"
+  }
+}
