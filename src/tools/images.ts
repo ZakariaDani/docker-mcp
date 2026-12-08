@@ -1,5 +1,5 @@
 import { docker } from "@/docker.js";
-import { checkDir } from "@/tools/paths.js";
+import { checkDir, checkFile } from "@/tools/paths.js";
 import { cli, fromResult, text } from "@/tools/result.js";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp";
 import { z } from "zod";
@@ -66,15 +66,17 @@ export function registerImageTools(server: McpServer) {
       noCache: boolean;
     }) => {
       let dir: string;
+      let dockerfile: string | undefined;
       try {
         dir = checkDir(a.contextDir);
+        dockerfile = a.dockerfile ? checkFile(dir, a.dockerfile) : undefined;
       } catch (error) {
         return text(error instanceof Error ? error.message : String(error), true);
       }
       return fromResult(
         await docker([
           "build", "--progress=plain", "-t", a.tag,
-          ...(a.dockerfile ? ["-f", `${dir}/${a.dockerfile}`] : []),
+          ...(dockerfile ? ["-f", dockerfile] : []),
           ...Object.entries(a.buildArgs).flatMap(([k, v]) => ["--build-arg", `${k}=${v}`]),
           ...(a.target ? ["--target", a.target] : []),
           ...(a.platform ? ["--platform", a.platform] : []),
