@@ -39,3 +39,7 @@ Typical flow for an app: `generate-dockerfile` -> review -> `build-image` -> `ru
 **Warning:** this gives the MCP client the full power of your Docker daemon (including
 `exec-in-container`, volume mounts and `remove-container --force`). Set `DOCKER_BUILD_ROOT`
 and review before approving destructive calls. Docker Compose is not covered.
+
+## License
+
+[ISC](LICENSE)
