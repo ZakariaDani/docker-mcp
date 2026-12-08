@@ -15,8 +15,10 @@ npm run inspect        # try it in the MCP Inspector
 ## Claude Code
 
 ```bash
-claude mcp add docker -- npx tsx --env-file=/abs/path/docker-mcp/.env /abs/path/docker-mcp/src/index.ts
+claude mcp add docker -- npx tsx --tsconfig /abs/path/docker-mcp/tsconfig.json --env-file=/abs/path/docker-mcp/.env /abs/path/docker-mcp/src/index.ts
 ```
+
+`--tsconfig` is required: the sources import `@/…` aliases, and without it `tsx` looks for `tsconfig.json` in the folder the client starts from.
 
 ## Tools
 
